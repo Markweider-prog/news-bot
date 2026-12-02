@@ -2,7 +2,7 @@ name: calendar
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/5 * * * *"
     - cron: "0 5 * * 1"
     - cron: "0 5 * * 2-5"
   workflow_dispatch:
@@ -11,10 +11,14 @@ on:
         description: "Что прислать"
         type: choice
         default: digest
-        options: [digest, tomorrow, week]
+        options: [digest, tomorrow, week, alert]
 
 permissions:
   contents: write
+
+concurrency:
+  group: calendar
+  cancel-in-progress: false
 
 jobs:
   run:
