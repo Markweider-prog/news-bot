@@ -19,7 +19,7 @@ FEED = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
 IMPACTS = {"High", "Medium"}       # оставьте {"High"}, если нужно меньше событий
 CURRENCIES = set()                 # например {"USD", "EUR", "GBP"}; пусто = все
 TZ = ZoneInfo(os.environ.get("TZ_NAME", "Europe/Moscow"))
-ALERT_WINDOW_MIN = 45              # за сколько минут предупреждать
+ALERT_WINDOW_MIN = 15              # за сколько минут предупреждать
 SENT_FILE = "ff_sent.json"
 ICON = {"High": "🔴", "Medium": "🟠", "Low": "🟡"}
 
